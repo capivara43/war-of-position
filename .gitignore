@@ -1,0 +1,15 @@
+# Course reading PDFs: kept local for quote-verification only. Not committed,
+# because this is a public repo and these are copyrighted course texts.
+readings/
+
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local-only working notes: build decisions, fact-check log, and the
+# original project brief. Kept for personal reference, not pushed.
+.claude/
+original-brief.md
+NOTES.md
+VERIFY.md

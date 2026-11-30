@@ -1,0 +1,551 @@
+/* css/style.css
+   "War of Position: Cairo 2011-2013" — protest-poster / stencil-zine look.
+   One content file (content/scenes.js) carries all text; this file only
+   carries presentation. Colors for the ending chart come from the dataviz
+   skill's validated 6-slot categorical palette (see js/chart.js) — kept as
+   plain hex there and matched here for the legend swatches. */
+
+@import url("https://fonts.googleapis.com/css2?family=Rock+Salt&family=Archivo+Black&family=Work+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  --paper: #f3ecd9;
+  --paper-dark: #e9e0c8;
+  --ink: #171310;
+  --ink-soft: #4a443b;
+  --muted: #837a6a;
+  --accent: #b3261e;
+  --accent-ink: #fff8ec;
+  --line: #d8cdae;
+  --ok: #2d6a4f;
+  --focus: #1d3557;
+  --radius: 2px;
+  --font-display: "Archivo Black", "Rock Salt", "Impact", sans-serif;
+  --font-body: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 10% 15%, rgba(23, 19, 16, 0.05) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 85%, rgba(23, 19, 16, 0.05) 0%, transparent 45%),
+    repeating-linear-gradient(0deg, rgba(23, 19, 16, 0.015) 0px, rgba(23, 19, 16, 0.015) 1px, transparent 1px, transparent 3px);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--accent);
+}
+
+button {
+  font-family: inherit;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Layout shell ---------- */
+
+.site-header,
+.site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 3px solid var(--ink);
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.5vw + 0.8rem, 1.6rem);
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.site-nav a {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  border-bottom-color: var(--accent);
+}
+
+.fist-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: none;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 3px solid var(--ink);
+  margin-top: 2rem;
+}
+
+/* ---------- Screens ---------- */
+
+.screen {
+  display: none;
+}
+
+.screen.is-active {
+  display: block;
+  animation: fade-in 0.25s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Intro screen ---------- */
+
+.intro h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.05;
+  margin: 0 0 0.25rem;
+}
+
+.intro .subtitle {
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.5rem;
+}
+
+.intro p {
+  font-size: 1.05rem;
+}
+
+.intro .play-time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.95rem;
+  background: var(--ink);
+  color: var(--accent-ink);
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  display: inline-block;
+  box-shadow: 3px 3px 0 var(--accent);
+  transition: transform 0.08s ease-out;
+}
+
+.btn:hover {
+  transform: translate(-1px, -1px);
+}
+
+.btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--accent);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: none;
+}
+
+/* ---------- Meters ---------- */
+
+.meters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+}
+
+.meter {
+  position: relative;
+}
+
+.meter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.meter-info {
+  background: none;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.meter-bar {
+  height: 0.6rem;
+  background: var(--paper-dark);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.meter-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease-out;
+}
+
+.meter[data-key="roots"] .meter-bar-fill {
+  background: var(--ok);
+}
+
+.meter[data-key="unity"] .meter-bar-fill {
+  background: var(--focus);
+}
+
+.meter[data-key="consent"] .meter-bar-fill {
+  background: #8a5a00;
+}
+
+.meter-tooltip {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  margin-top: 0.4rem;
+  background: var(--ink);
+  color: var(--accent-ink);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius);
+  max-width: 260px;
+  display: none;
+}
+
+.meter-tooltip.is-open {
+  display: block;
+}
+
+/* ---------- Faction panel ---------- */
+
+.factions {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin: 1.25rem 0;
+}
+
+.factions summary {
+  cursor: pointer;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.faction-list {
+  padding: 0 0.9rem 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.faction-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) 2fr;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.faction-bar {
+  height: 0.4rem;
+  background: var(--paper-dark);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.faction-bar-fill {
+  height: 100%;
+  background: var(--ink-soft);
+}
+
+/* ---------- Scene / turn screen ---------- */
+
+.turn-date {
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.turn-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  margin: 0.15rem 0 0.9rem;
+}
+
+.scene-text {
+  font-size: 1.05rem;
+}
+
+.choice-list {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.choice-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.choice-btn:hover,
+.choice-btn:focus-visible {
+  background: var(--ink);
+  color: var(--accent-ink);
+}
+
+.choice-star {
+  color: var(--accent);
+  flex: none;
+}
+
+.choice-btn:hover .choice-star,
+.choice-btn:focus-visible .choice-star {
+  color: #ffd166;
+}
+
+/* ---------- Result screen ---------- */
+
+.result-text {
+  font-size: 1.05rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--ink);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chip.is-positive {
+  background: var(--ok);
+}
+
+.chip.is-negative {
+  background: var(--accent);
+}
+
+/* ---------- Ending screen ---------- */
+
+.ending-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+  margin-bottom: 0.25rem;
+}
+
+.ending-diagnosis {
+  font-size: 1.1rem;
+  font-style: italic;
+  border-left: 4px solid var(--accent);
+  padding-left: 0.9rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.gramsci-ref {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.hidden-reveal-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.meter-chart {
+  width: 100%;
+  height: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.chart-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.chart-grid-label {
+  font-size: 9px;
+  fill: var(--muted);
+  font-family: var(--font-body);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.75rem 0 1.5rem;
+  font-size: 0.8rem;
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chart-legend-swatch {
+  width: 0.85rem;
+  height: 0.2rem;
+  border-radius: 2px;
+  flex: none;
+}
+
+.path-list {
+  padding-left: 1.2rem;
+}
+
+.path-list li {
+  margin-bottom: 0.4rem;
+}
+
+.endings-tracker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 2rem;
+}
+
+.ending-tracker-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+.ending-tracker-item.is-found {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.ending-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- About page ---------- */
+
+.about h1 {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.concept {
+  border-top: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.concept h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.4rem;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 480px) {
+  .meters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .faction-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}

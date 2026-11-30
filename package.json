@@ -1,0 +1,10 @@
+{
+  "name": "war-of-position",
+  "private": true,
+  "version": "1.0.0",
+  "description": "War of Position: Cairo 2011-2013 — a Gramscian choice game. Static site, no build step, no framework, no backend.",
+  "type": "module",
+  "scripts": {
+    "simulate": "node tools/simulate.js"
+  }
+}
