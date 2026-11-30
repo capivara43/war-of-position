@@ -8,46 +8,36 @@ Play takes about 10 minutes.
 
 ## How to play
 
-Open `index.html` in a browser — either by double-clicking it, or via the live deployed link (see below). No install, no account, no backend.
+**Easiest: play it online at https://capivara43.github.io/war-of-position/** — no install, no account.
 
 Each turn shows a real historical moment and 3-4 choices. Some choices are fast and visible (a "war of maneuver"); some are slow and unglamorous (a "war of position" — unions, committees, media collectives, murals). The game tracks four visible meters (Street, Roots, Bloc unity, Public consent) and two meters that stay hidden until the ending screen.
 
 ## Running it locally
 
-This is a static site with no build step. Any of these work:
+This is a static site with no build step, but it does need to be served over `http://` rather than opened directly as a `file://` path — the game's JS files are ES modules, and browsers block ES module imports from `file://` for security reasons, so double-clicking `index.html` will fail to load.
 
-- Just open `index.html` directly in a browser (double-click it). Works fine since everything uses relative paths.
-- Or serve it so ES module imports behave exactly like they will on GitHub Pages:
-  ```
-  python -m http.server 8080
-  ```
-  then visit `http://localhost:8080/`.
+From this folder, run:
+```
+python -m http.server 8080
+```
+then visit `http://localhost:8080/` in a browser. (Any other static file server works too — this is just the one most machines already have.)
 
 ## Project structure
 
 ```
 /index.html          title screen + game + ending (one page, sections swapped by JS)
-/about.html           the ideas: Gramsci concepts in plain language, how they map to the meters, MLA Works Cited
+/about.html           the ideas: Gramsci concepts in plain language, mapped to the game's meters
 /css/style.css         all presentation
 /js/engine.js          pure game logic (no DOM) — also imported directly by tools/simulate.js
 /js/ui.js              rendering and event wiring
 /js/chart.js           hand-built SVG line chart, no charting library
 /content/scenes.js      ALL game text and numbers — the only file you should need to edit (see EDITING.md)
 /tools/simulate.js      balance simulation — `node tools/simulate.js`
-/readings/              course PDFs used to verify quotes and citations (not needed to run the game)
 ```
 
 ## Editing the text or numbers
 
 See [EDITING.md](EDITING.md).
-
-## Checking facts and citations
-
-See [VERIFY.md](VERIFY.md) — every page reference, quote, and uncertain historical claim that should be checked against the original readings before submission.
-
-## Decisions made during the build
-
-See [NOTES.md](NOTES.md).
 
 ## Live link
 

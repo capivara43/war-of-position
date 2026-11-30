@@ -68,8 +68,8 @@ From the project root:
 node tools/simulate.js
 ```
 
-This runs 100,000 random playthroughs and a handful of deliberate ones, and prints what percentage of the time each ending comes up, plus whether every ending is still reachable. Rough targets (see `NOTES.md` for the actual numbers this build landed on): Caesarism should be the most common ending by a wide margin (that's the historical one), Seeds of Counter-Hegemony should be rare but reachable with a deliberate strategy, and every ending should turn up at least occasionally under random play.
+This runs 100,000 random playthroughs and a handful of deliberate ones, and prints what percentage of the time each ending comes up, plus whether every ending is still reachable. Rough targets this build landed on: Caesarism around 35-50% of random play (that's the historical one), Seeds of Counter-Hegemony rare (roughly 1-5%) but reachable with a deliberate strategy, and every other ending turning up at least 2% of the time.
 
 ## Changing a Gramsci reference on the About page or an ending
 
-These live in `content/scenes.js`: each `about.concepts` entry carries its own quote and page citation inline in its `text`, and each ending has a `gramsciRef` field. **Please check these against VERIFY.md and your own PDFs before you change them** — the page numbers were extracted from the actual readings, but a graded submission still deserves your own eyes on them.
+These live in `content/scenes.js`: each `about.concepts` entry carries its own quote and page citation inline in its `text`, and each ending has a `gramsciRef` field. **Please check these against your own copies of the readings before you change them** — the page numbers were extracted from the actual source PDFs, but a graded submission still deserves your own eyes on them.
